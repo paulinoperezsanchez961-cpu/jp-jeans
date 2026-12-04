@@ -1,7 +1,6 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import CartSidebar from '@/components/CartSidebar'
+import MarcoTienda from '@/components/MarcoTienda'
 import { CartProvider } from '@/context/CartContext'
 
 // IMPORTACIÓN DEL MOTOR DE SEGURIDAD Y USUARIOS
@@ -25,8 +24,7 @@ export default function RootLayout({
         <body className="bg-black text-white antialiased">
           
           <CartProvider>
-            <Navbar />
-            <CartSidebar />
+            <MarcoTienda />
             
             <main>
               {children}

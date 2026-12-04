@@ -48,3 +48,9 @@ next-env.d.ts
 # hostinger / caches locales
 .eslintcache
 .swc/
+
+# clave del panel del sorteo (solo local)
+CLAVE-PANEL-SORTEO.txt
+
+# clerk configuration (can include secrets)
+/.clerk/
