@@ -54,3 +54,6 @@ CLAVE-PANEL-SORTEO.txt
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# QR del sorteo (solo local)
+sorteo-qr/
