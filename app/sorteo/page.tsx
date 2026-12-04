@@ -17,6 +17,11 @@ const PREMIOS = [
 ];
 const FOTOS = ['21', '25', '02', '23', '16', '11', '08', '24', '03', '04', '15', '07', '26', '09', '06', '05', '10', '13', '01', '12', '14', '17'];
 const GUARDADO = 'sorteo-jp-kala-folio';
+// La portada alterna sola entre estas fotos.
+const PORTADAS = [
+  { src: '/fotos-sorteo/portada.jpg', alt: 'Local de JP Jeans' },
+  { src: '/fotos-sorteo/portada-kala.jpg', alt: 'Sudadera Kāla' },
+];
 
 type Folio = { folio: number; nombre: string };
 type Ganador = { folio: number; nombre: string; premio: string };
@@ -31,6 +36,12 @@ export default function SorteoPage() {
   const [acepto, setAcepto] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState('');
+  const [portada, setPortada] = useState(0);
+
+  useEffect(() => {
+    const reloj = setInterval(() => setPortada((n) => (n + 1) % PORTADAS.length), 4000);
+    return () => clearInterval(reloj);
+  }, []);
 
   const cargar = () =>
     fetch('/api/sorteo', { cache: 'no-store' })
@@ -86,7 +97,17 @@ export default function SorteoPage() {
       {/* PORTADA: la foto del local en grande; en PC, texto a la izquierda y foto a la derecha */}
       <section className="relative md:grid md:grid-cols-2 md:min-h-screen">
         <div className="relative md:order-2">
-          <img src="/fotos-sorteo/portada.jpg" alt="Local de JP Jeans" className="w-full h-[78svh] md:h-screen object-cover object-top" />
+          <div className="relative w-full h-[78svh] md:h-screen overflow-hidden bg-black">
+            {PORTADAS.map((f, i) => (
+              <img
+                key={f.src}
+                src={f.src}
+                alt={f.alt}
+                aria-hidden={i !== portada}
+                className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-1000 ${i === portada ? 'opacity-100' : 'opacity-0'}`}
+              />
+            ))}
+          </div>
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent md:hidden" />
         </div>
 
