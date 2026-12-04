@@ -69,33 +69,67 @@ export async function resumen() {
   };
 }
 
+const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// Folio que ya tiene ese WhatsApp (espera un momento si otro registro del mismo
+// número va a medias y todavía no escribe su folio).
+async function folioDeTel(tel: string): Promise<Registro | null> {
+  for (let i = 0; i < 40; i++) {
+    let texto: string;
+    try {
+      texto = await fs.readFile(archivoTel(tel), 'utf8');
+    } catch {
+      return null; // no existe (o se soltó porque el otro registro falló)
+    }
+    const n = parseInt(texto, 10);
+    if (n) return leer(n);
+    await esperar(50);
+  }
+  return null;
+}
+
 export async function registrar(datos: Omit<Registro, 'folio' | 'fecha'>): Promise<{ registro: Registro; repetido: boolean }> {
   await preparar();
 
-  // Un folio por número de WhatsApp: si ya se registró, se le devuelve el mismo.
-  try {
-    const previo = parseInt(await fs.readFile(archivoTel(datos.whatsapp), 'utf8'), 10);
-    const registro = await leer(previo);
-    if (registro) return { registro, repetido: true };
-  } catch {
-    /* no existía */
+  // Un folio por número de WhatsApp. El número se aparta PRIMERO (archivo creado
+  // con "wx"): si la persona toca dos veces el botón, o dos procesos reciben el
+  // mismo número a la vez, solo uno saca folio y el otro recibe ese mismo.
+  for (let vuelta = 0; vuelta < 3; vuelta++) {
+    try {
+      await fs.writeFile(archivoTel(datos.whatsapp), '', { flag: 'wx' });
+      break; // apartado: este registro saca el folio
+    } catch (e: unknown) {
+      if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+      const previo = await folioDeTel(datos.whatsapp);
+      if (previo) return { registro: previo, repetido: true };
+      // Quedó apartado sin folio (un registro anterior falló a medias): se suelta y se reintenta.
+      await fs.rm(archivoTel(datos.whatsapp), { force: true });
+      if (vuelta === 2) throw new Error('ocupado');
+    }
   }
 
-  const existentes = await folios();
-  let n = (existentes[existentes.length - 1] || 0) + 1;
-  for (let intento = 0; intento < 200; intento++, n++) {
-    if (n > TOPE) throw new Error('lleno');
-    const registro: Registro = { ...datos, folio: n, fecha: new Date().toISOString() };
-    try {
-      await fs.writeFile(archivoFolio(n), JSON.stringify(registro), { flag: 'wx' });
-    } catch (e: unknown) {
-      if ((e as NodeJS.ErrnoException).code === 'EEXIST') continue;
-      throw e;
+  try {
+    let n = ((await folios()).pop() || 0) + 1;
+    for (let intento = 0; intento < 5000; intento++) {
+      if (n > TOPE) throw new Error('lleno');
+      const registro: Registro = { ...datos, folio: n, fecha: new Date().toISOString() };
+      try {
+        await fs.writeFile(archivoFolio(n), JSON.stringify(registro), { flag: 'wx' });
+      } catch (e: unknown) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+        // Otro registro ganó ese número. Con mucha gente a la vez, cada 10 choques
+        // se vuelve a mirar cuál es el folio más alto para no ir de uno en uno.
+        n = intento % 10 === 9 ? Math.max(n + 1, ((await folios()).pop() || 0) + 1) : n + 1;
+        continue;
+      }
+      await fs.writeFile(archivoTel(datos.whatsapp), String(n));
+      return { registro, repetido: false };
     }
-    await fs.writeFile(archivoTel(datos.whatsapp), String(n));
-    return { registro, repetido: false };
+    throw new Error('ocupado');
+  } catch (e) {
+    await fs.rm(archivoTel(datos.whatsapp), { force: true }); // no dejar el número apartado sin folio
+    throw e;
   }
-  throw new Error('ocupado');
 }
 
 export async function cambiar(folio: number, cambios: Partial<Pick<Registro, 'descartado' | 'premio' | 'entregado'>>) {
