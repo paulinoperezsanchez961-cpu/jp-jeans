@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 
 // ── Datos de la dinámica (cambiar aquí) ─────────────────────────────────────
 const CUENTAS = [
-  { marca: 'JP Jeans', usuario: 'jpvipjeans' },
-  { marca: 'Kāla', usuario: 'kalastudiotx' },
+  { marca: 'JP Jeans', instagram: 'jpvipjeans', tiktok: 'jpvipjeans' },
+  { marca: 'Kāla', instagram: 'kalastudiotx', tiktok: 'kla44722' },
 ];
 const MAPA = 'https://maps.app.goo.gl/n48XJNJ2Vg8ZFZiR6';
 const LOCAL = 'JP Jeans · Central de Autobuses Tlaxcala';
@@ -225,12 +225,14 @@ export default function SorteoPage() {
                 <p className="text-black/65 mt-1 mb-4">A JP Jeans y a Kāla. Toca cada botón y dale seguir.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {CUENTAS.map((c) => (
-                    <div key={c.usuario} className="border border-black/20 p-4">
+                    <div key={c.marca} className="border border-black/20 p-4">
                       <p className="font-bold">{c.marca}</p>
-                      <p className="text-sm text-black/60 mb-3">@{c.usuario}</p>
+                      <p className="text-sm text-black/60 mb-3">
+                        {c.instagram === c.tiktok ? `@${c.instagram}` : `Instagram @${c.instagram} · TikTok @${c.tiktok}`}
+                      </p>
                       <div className="flex gap-2">
                         <a
-                          href={`https://www.instagram.com/${c.usuario}/`}
+                          href={`https://www.instagram.com/${c.instagram}/`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 text-center bg-black text-white py-3 text-xs font-bold tracking-widest uppercase"
@@ -238,7 +240,7 @@ export default function SorteoPage() {
                           Instagram
                         </a>
                         <a
-                          href={`https://www.tiktok.com/@${c.usuario}`}
+                          href={`https://www.tiktok.com/@${c.tiktok}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 text-center border border-black py-3 text-xs font-bold tracking-widest uppercase"
