@@ -9,6 +9,7 @@ const CUENTAS = [
 ];
 const MAPA = 'https://maps.app.goo.gl/n48XJNJ2Vg8ZFZiR6';
 const LOCAL = 'JP Jeans · Central de Autobuses Tlaxcala';
+const FECHA = 'viernes 11 de diciembre';
 const PREMIOS = [
   { cantidad: '5', nombre: 'Pantalones', nota: 'Tú eliges el tuyo en el local' },
   { cantidad: '3', nombre: 'Sudaderas', nota: 'De la colección nueva' },
@@ -107,7 +108,7 @@ export default function SorteoPage() {
             outfit
           </h1>
           <p className="mt-5 max-w-md text-base md:text-lg text-white/85">
-            Sorteamos 5 pantalones, 3 sudaderas y más regalos. Síguenos, regístrate y recibe tu folio.
+            Sorteamos 5 pantalones, 3 sudaderas y más regalos. Síguenos, regístrate y recibe tu folio. El sorteo es el {FECHA}.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <a
@@ -247,7 +248,7 @@ export default function SorteoPage() {
               Toma captura de esta pantalla. Si tu folio sale ganador, lo enseñas en el local para recoger tu premio.
             </p>
             <p className="mt-2 text-sm text-white/55">
-              Sigue a las dos marcas hasta el sorteo para que tu folio participe.
+              El sorteo es el {FECHA}. Sigue a las dos marcas hasta ese día para que tu folio participe.
             </p>
             <button
               onClick={() => {
@@ -317,7 +318,7 @@ export default function SorteoPage() {
             <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">En nuestro local</h2>
             <p className="mt-4 text-white/80 text-lg">{LOCAL}</p>
             <p className="mt-2 text-white/60">
-              Anunciamos los folios ganadores en TikTok e Instagram y en esta página. Si ganas, ven al local con tu folio y una identificación.
+              El sorteo es el {FECHA}. Anunciamos los folios ganadores en TikTok e Instagram y en esta página. Si ganas, ven al local con tu folio y una identificación.
             </p>
             <a href={MAPA} target="_blank" rel="noopener noreferrer"
               className="inline-block mt-6 border border-white px-8 py-4 text-sm font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-colors">
@@ -334,6 +335,7 @@ export default function SorteoPage() {
           <h2 className="text-white font-bold uppercase tracking-widest text-xs">Bases</h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>Participa quien siga a JP Jeans y a Kāla en Instagram y TikTok y obtenga su folio. Un folio y un premio por persona.</li>
+            <li>El sorteo se hace el {FECHA} de 2026.</li>
             <li>Al sortear revisamos que el ganador siga a las dos marcas; si no, se sortea de nuevo.</li>
             <li>Los premios se entregan únicamente en {LOCAL}, presentando el folio y una identificación. No hay envíos ni cambio por dinero.</li>
             <li>Los pantalones se eligen en el local según las tallas y modelos disponibles.</li>
