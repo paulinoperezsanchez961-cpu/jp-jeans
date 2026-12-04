@@ -132,12 +132,16 @@ export default function SorteoPage() {
             Sorteamos 5 pantalones, 3 sudaderas y más regalos. Síguenos, regístrate y recibe tu folio. El sorteo es el {FECHA}.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <a
-              href={mio ? '#folio' : '#registro'}
-              className="bg-white text-black px-8 py-4 text-sm font-bold tracking-[0.2em] uppercase hover:bg-white/85 transition-colors"
-            >
-              {mio ? 'Ver mi folio' : 'Quiero mi folio'}
-            </a>
+            {mio ? (
+              <a
+                href="#folio"
+                className="bg-white text-black px-8 py-4 text-sm font-bold tracking-[0.2em] uppercase hover:bg-white/85 transition-colors"
+              >
+                Ver mi folio
+              </a>
+            ) : (
+              <p className="text-xs tracking-[0.3em] uppercase text-white/70">Desliza y mira lo que puedes ganar ↓</p>
+            )}
             {total !== null && total > 0 && (
               <p className="text-sm text-white/80">
                 <span className="text-2xl font-black tabular-nums text-white">{total}</span> personas ya participan
@@ -250,16 +254,36 @@ export default function SorteoPage() {
             <li className="grid md:grid-cols-[80px_1fr] gap-3">
               <span className="text-6xl font-black leading-none">2</span>
               <div>
-                <h3 className="text-xl font-bold uppercase">Regístrate aquí y recibe tu folio</h3>
-                <p className="text-black/65 mt-1">Con ese número entras al sorteo. Guárdalo.</p>
+                <h3 className="text-xl font-bold uppercase">Regístrate y recibe tu folio</h3>
+                <p className="text-black/65 mt-1">Al final de esta página. Con ese número entras al sorteo.</p>
               </div>
             </li>
           </ol>
         </div>
       </section>
 
+      {/* ENTREGA */}
+      <section className="border-t border-white/15">
+        <div className="max-w-[1100px] mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p className="text-[12px] tracking-[0.35em] uppercase text-white/60 mb-2">Entrega de premios</p>
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">En nuestro local</h2>
+            <p className="mt-4 text-white/80 text-lg">{LOCAL}</p>
+            <p className="mt-2 text-white/60">
+              El sorteo es el {FECHA}. Anunciamos los folios ganadores en TikTok e Instagram y en esta página. Si ganas, ven al local con tu folio y una identificación.
+            </p>
+            <a href={MAPA} target="_blank" rel="noopener noreferrer"
+              className="inline-block mt-6 border border-white px-8 py-4 text-sm font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-colors">
+              Cómo llegar
+            </a>
+          </div>
+          <img src="/fotos-sorteo/04.jpg" alt="Bolsa JP Jeans V.I.P." loading="lazy" className="w-full max-h-[520px] object-cover" />
+        </div>
+      </section>
+
       {/* REGISTRO / FOLIO */}
-      <section id="registro" className="max-w-[640px] mx-auto px-5 py-16 md:py-24 scroll-mt-20">
+      <section id="registro" className="border-t border-white/15 scroll-mt-20">
+        <div className="max-w-[640px] mx-auto px-5 py-16 md:py-24">
         {mio ? (
           <div id="folio" className="border border-white text-center px-6 py-10 scroll-mt-24">
             <p className="text-[12px] tracking-[0.35em] uppercase text-white/60">Tu folio</p>
@@ -286,7 +310,7 @@ export default function SorteoPage() {
         ) : (
           <>
             <p className="text-[12px] tracking-[0.35em] uppercase text-white/60 mb-2">Paso 2</p>
-            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-8">Tu folio</h2>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-8">Quiero mi folio</h2>
             <form onSubmit={enviar} className="space-y-4">
               <div>
                 <label htmlFor="nombre" className="block text-sm mb-1.5 text-white/75">Nombre completo</label>
@@ -329,24 +353,6 @@ export default function SorteoPage() {
             </form>
           </>
         )}
-      </section>
-
-      {/* ENTREGA */}
-      <section className="border-t border-white/15">
-        <div className="max-w-[1100px] mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-8 items-center">
-          <div>
-            <p className="text-[12px] tracking-[0.35em] uppercase text-white/60 mb-2">Entrega de premios</p>
-            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">En nuestro local</h2>
-            <p className="mt-4 text-white/80 text-lg">{LOCAL}</p>
-            <p className="mt-2 text-white/60">
-              El sorteo es el {FECHA}. Anunciamos los folios ganadores en TikTok e Instagram y en esta página. Si ganas, ven al local con tu folio y una identificación.
-            </p>
-            <a href={MAPA} target="_blank" rel="noopener noreferrer"
-              className="inline-block mt-6 border border-white px-8 py-4 text-sm font-bold tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-colors">
-              Cómo llegar
-            </a>
-          </div>
-          <img src="/fotos-sorteo/04.jpg" alt="Bolsa JP Jeans V.I.P." loading="lazy" className="w-full max-h-[520px] object-cover" />
         </div>
       </section>
 
