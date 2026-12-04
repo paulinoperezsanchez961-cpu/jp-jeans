@@ -85,16 +85,16 @@ export default function SorteoPage() {
       {/* PORTADA: la foto del local en grande; en PC, texto a la izquierda y foto a la derecha */}
       <section className="relative md:grid md:grid-cols-2 md:min-h-screen">
         <div className="relative md:order-2">
-          <img src="/sorteo/portada.jpg" alt="Local de JP Jeans" className="w-full h-[78svh] md:h-screen object-cover object-top" />
+          <img src="/fotos-sorteo/portada.jpg" alt="Local de JP Jeans" className="w-full h-[78svh] md:h-screen object-cover object-top" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent md:hidden" />
         </div>
 
         <div className="relative w-full px-5 pb-12 -mt-16 md:mt-0 md:order-1 md:flex md:flex-col md:justify-center md:px-12 lg:px-20 md:py-16">
           <div className="flex items-center gap-4 mb-6">
-            <img src="/sorteo/logo-jp.png" alt="JP Jeans V.I.P." className="h-16 md:h-20 w-auto" />
+            <img src="/fotos-sorteo/logo-jp.png" alt="JP Jeans V.I.P." className="h-16 md:h-20 w-auto" />
             <span className="text-2xl font-light text-white/70">×</span>
             <span className="flex flex-col items-center" role="img" aria-label="Kāla">
-              <img src="/sorteo/logo-kala.png" alt="" className="h-10 md:h-12 w-auto" />
+              <img src="/fotos-sorteo/logo-kala.png" alt="" className="h-10 md:h-12 w-auto" />
               <span aria-hidden="true" className="mt-1 pl-[0.45em] text-[13px] md:text-[15px] font-semibold tracking-[0.45em] leading-none">
                 K<span className="text-red-600">Ā</span>LA
               </span>
@@ -175,7 +175,7 @@ export default function SorteoPage() {
           {FOTOS.map((f) => (
             <img
               key={f}
-              src={`/sorteo/${f}.jpg`}
+              src={`/fotos-sorteo/${f}.jpg`}
               alt="JP Jeans"
               loading="lazy"
               className="h-[62vh] max-h-[560px] w-auto shrink-0 object-cover snap-center"
@@ -324,7 +324,7 @@ export default function SorteoPage() {
               Cómo llegar
             </a>
           </div>
-          <img src="/sorteo/04.jpg" alt="Bolsa JP Jeans V.I.P." loading="lazy" className="w-full max-h-[520px] object-cover" />
+          <img src="/fotos-sorteo/04.jpg" alt="Bolsa JP Jeans V.I.P." loading="lazy" className="w-full max-h-[520px] object-cover" />
         </div>
       </section>
 

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sorteo JP Jeans × Kāla',
     description: 'Regístrate, recibe tu folio y gana pantalones, sudaderas y más.',
-    images: ['/sorteo/portada.jpg'],
+    images: ['/fotos-sorteo/portada.jpg'],
   },
 };
 
